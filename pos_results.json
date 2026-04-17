@@ -1,0 +1,1370 @@
+{
+    "pos_metrics": {
+        "SVD_ws1": {
+            "Accuracy": 0.8847332659915218,
+            "Macro-F1": 0.7994227540432409,
+            "Errors": [
+                {
+                    "context": [
+                        "assumption",
+                        "<UNK>",
+                        "<UNK>"
+                    ],
+                    "predicted": ".",
+                    "actual": "NUM"
+                },
+                {
+                    "context": [
+                        "got",
+                        "to",
+                        "dancing"
+                    ],
+                    "predicted": "ADP",
+                    "actual": "PRT"
+                },
+                {
+                    "context": [
+                        "to",
+                        "dancing",
+                        "<UNK>"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "tiny",
+                        "dancing",
+                        "step"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "a",
+                        "<UNK>",
+                        "tune"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                }
+            ]
+        },
+        "Word2Vec_ws1": {
+            "Accuracy": 0.9251815207162406,
+            "Macro-F1": 0.8601385265419667,
+            "Errors": [
+                {
+                    "context": [
+                        "assumption",
+                        "<UNK>",
+                        "<UNK>"
+                    ],
+                    "predicted": ".",
+                    "actual": "NUM"
+                },
+                {
+                    "context": [
+                        "a",
+                        "little",
+                        "tiny"
+                    ],
+                    "predicted": "ADV",
+                    "actual": "ADJ"
+                },
+                {
+                    "context": [
+                        "tiny",
+                        "dancing",
+                        "step"
+                    ],
+                    "predicted": "ADJ",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "a",
+                        "<UNK>",
+                        "tune"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "<UNK>",
+                        "tune",
+                        "that"
+                    ],
+                    "predicted": "VERB",
+                    "actual": "NOUN"
+                }
+            ]
+        },
+        "GloVe_ws1": {
+            "Accuracy": 0.9695494142125757,
+            "Macro-F1": 0.9384399125277838,
+            "Errors": [
+                {
+                    "context": [
+                        "got",
+                        "to",
+                        "dancing"
+                    ],
+                    "predicted": "ADP",
+                    "actual": "PRT"
+                },
+                {
+                    "context": [
+                        "a",
+                        "hummed",
+                        "tune"
+                    ],
+                    "predicted": "ADV",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "hummed",
+                        "tune",
+                        "that"
+                    ],
+                    "predicted": "VERB",
+                    "actual": "NOUN"
+                },
+                {
+                    "context": [
+                        "hardly",
+                        "notice",
+                        ","
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "pick",
+                        "up",
+                        "strange"
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                }
+            ]
+        },
+        "SVD_ws2": {
+            "Accuracy": 0.8793545546375198,
+            "Macro-F1": 0.7893791887428886,
+            "Errors": [
+                {
+                    "context": [
+                        "eileen",
+                        "got",
+                        "to",
+                        "dancing",
+                        "<UNK>"
+                    ],
+                    "predicted": "ADP",
+                    "actual": "PRT"
+                },
+                {
+                    "context": [
+                        "got",
+                        "to",
+                        "dancing",
+                        "<UNK>",
+                        "just"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "little",
+                        "tiny",
+                        "dancing",
+                        "step",
+                        "to"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "tiny",
+                        "dancing",
+                        "step",
+                        "to",
+                        "a"
+                    ],
+                    "predicted": "VERB",
+                    "actual": "NOUN"
+                },
+                {
+                    "context": [
+                        "to",
+                        "a",
+                        "<UNK>",
+                        "tune",
+                        "that"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                }
+            ]
+        },
+        "Word2Vec_ws2": {
+            "Accuracy": 0.923696547437126,
+            "Macro-F1": 0.8595036156665494,
+            "Errors": [
+                {
+                    "context": [
+                        "little",
+                        "tiny",
+                        "dancing",
+                        "step",
+                        "to"
+                    ],
+                    "predicted": "ADJ",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "to",
+                        "a",
+                        "<UNK>",
+                        "tune",
+                        "that"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "could",
+                        "hardly",
+                        "notice",
+                        "<UNK>",
+                        "and"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "to",
+                        "pick",
+                        "up",
+                        "strange",
+                        "men"
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                },
+                {
+                    "context": [
+                        "pick",
+                        "up",
+                        "strange",
+                        "men",
+                        "<UNK>"
+                    ],
+                    "predicted": "DET",
+                    "actual": "ADJ"
+                }
+            ]
+        },
+        "GloVe_ws2": {
+            "Accuracy": 0.9687810268762896,
+            "Macro-F1": 0.935230960889383,
+            "Errors": [
+                {
+                    "context": [
+                        "eileen",
+                        "got",
+                        "to",
+                        "dancing",
+                        ","
+                    ],
+                    "predicted": "ADP",
+                    "actual": "PRT"
+                },
+                {
+                    "context": [
+                        "a",
+                        "hummed",
+                        "tune",
+                        "that",
+                        "you"
+                    ],
+                    "predicted": "VERB",
+                    "actual": "NOUN"
+                },
+                {
+                    "context": [
+                        "could",
+                        "hardly",
+                        "notice",
+                        ",",
+                        "and"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "to",
+                        "pick",
+                        "up",
+                        "strange",
+                        "men"
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                },
+                {
+                    "context": [
+                        "to",
+                        "say",
+                        "to",
+                        "hell",
+                        "with"
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                }
+            ]
+        },
+        "SVD_ws3": {
+            "Accuracy": 0.8656530860680153,
+            "Macro-F1": 0.777319886857334,
+            "Errors": [
+                {
+                    "context": [
+                        "<PAD>",
+                        "eileen",
+                        "got",
+                        "to",
+                        "dancing",
+                        "<UNK>",
+                        "just"
+                    ],
+                    "predicted": "ADP",
+                    "actual": "PRT"
+                },
+                {
+                    "context": [
+                        "a",
+                        "little",
+                        "tiny",
+                        "dancing",
+                        "step",
+                        "to",
+                        "a"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "step",
+                        "to",
+                        "a",
+                        "<UNK>",
+                        "tune",
+                        "that",
+                        "you"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "that",
+                        "you",
+                        "could",
+                        "hardly",
+                        "notice",
+                        "<UNK>",
+                        "and"
+                    ],
+                    "predicted": "VERB",
+                    "actual": "ADV"
+                },
+                {
+                    "context": [
+                        "you",
+                        "could",
+                        "hardly",
+                        "notice",
+                        "<UNK>",
+                        "and",
+                        "trying"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                }
+            ]
+        },
+        "Word2Vec_ws3": {
+            "Accuracy": 0.920864737928117,
+            "Macro-F1": 0.860517632590164,
+            "Errors": [
+                {
+                    "context": [
+                        "<PAD>",
+                        "eileen",
+                        "got",
+                        "to",
+                        "dancing",
+                        "<UNK>",
+                        "just"
+                    ],
+                    "predicted": "ADP",
+                    "actual": "PRT"
+                },
+                {
+                    "context": [
+                        "a",
+                        "little",
+                        "tiny",
+                        "dancing",
+                        "step",
+                        "to",
+                        "a"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "step",
+                        "to",
+                        "a",
+                        "<UNK>",
+                        "tune",
+                        "that",
+                        "you"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "a",
+                        "<UNK>",
+                        "tune",
+                        "that",
+                        "you",
+                        "could",
+                        "hardly"
+                    ],
+                    "predicted": "PRON",
+                    "actual": "ADP"
+                },
+                {
+                    "context": [
+                        "trying",
+                        "to",
+                        "pick",
+                        "up",
+                        "strange",
+                        "men",
+                        "<UNK>"
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                }
+            ]
+        },
+        "GloVe_ws3": {
+            "Accuracy": 0.965931950236128,
+            "Macro-F1": 0.9373909298359809,
+            "Errors": [
+                {
+                    "context": [
+                        "little",
+                        "tiny",
+                        "dancing",
+                        "step",
+                        "to",
+                        "a",
+                        "hummed"
+                    ],
+                    "predicted": "VERB",
+                    "actual": "NOUN"
+                },
+                {
+                    "context": [
+                        "step",
+                        "to",
+                        "a",
+                        "hummed",
+                        "tune",
+                        "that",
+                        "you"
+                    ],
+                    "predicted": "ADV",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "you",
+                        "could",
+                        "hardly",
+                        "notice",
+                        ",",
+                        "and",
+                        "trying"
+                    ],
+                    "predicted": "NOUN",
+                    "actual": "VERB"
+                },
+                {
+                    "context": [
+                        "trying",
+                        "to",
+                        "pick",
+                        "up",
+                        "strange",
+                        "men",
+                        ","
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                },
+                {
+                    "context": [
+                        "ready",
+                        "to",
+                        "say",
+                        "to",
+                        "hell",
+                        "with",
+                        "it"
+                    ],
+                    "predicted": "PRT",
+                    "actual": "ADP"
+                }
+            ]
+        }
+    },
+    "best_model": "GloVe_ws1",
+    "type_best": {
+        "SVD": {
+            "acc": 0.8847332659915218,
+            "conf": [
+                [
+                    14002,
+                    40,
+                    0,
+                    0,
+                    0,
+                    0,
+                    537,
+                    22,
+                    0,
+                    13,
+                    177,
+                    0
+                ],
+                [
+                    307,
+                    5629,
+                    2,
+                    188,
+                    0,
+                    10,
+                    1782,
+                    7,
+                    0,
+                    1,
+                    268,
+                    0
+                ],
+                [
+                    27,
+                    21,
+                    13933,
+                    101,
+                    2,
+                    45,
+                    24,
+                    1,
+                    3,
+                    53,
+                    234,
+                    0
+                ],
+                [
+                    169,
+                    420,
+                    108,
+                    4219,
+                    5,
+                    46,
+                    330,
+                    2,
+                    0,
+                    23,
+                    290,
+                    0
+                ],
+                [
+                    24,
+                    0,
+                    3,
+                    18,
+                    3662,
+                    3,
+                    4,
+                    0,
+                    0,
+                    0,
+                    39,
+                    0
+                ],
+                [
+                    0,
+                    4,
+                    50,
+                    3,
+                    0,
+                    13519,
+                    5,
+                    1,
+                    9,
+                    0,
+                    5,
+                    0
+                ],
+                [
+                    1830,
+                    801,
+                    3,
+                    82,
+                    0,
+                    13,
+                    24135,
+                    35,
+                    4,
+                    5,
+                    507,
+                    10
+                ],
+                [
+                    322,
+                    38,
+                    0,
+                    9,
+                    0,
+                    5,
+                    359,
+                    789,
+                    0,
+                    1,
+                    14,
+                    0
+                ],
+                [
+                    2,
+                    6,
+                    93,
+                    2,
+                    0,
+                    98,
+                    44,
+                    0,
+                    4764,
+                    0,
+                    21,
+                    0
+                ],
+                [
+                    192,
+                    7,
+                    525,
+                    20,
+                    0,
+                    1,
+                    60,
+                    0,
+                    0,
+                    2116,
+                    21,
+                    0
+                ],
+                [
+                    524,
+                    515,
+                    3,
+                    87,
+                    0,
+                    1,
+                    1567,
+                    1,
+                    1,
+                    1,
+                    15704,
+                    0
+                ],
+                [
+                    34,
+                    3,
+                    3,
+                    0,
+                    1,
+                    2,
+                    50,
+                    0,
+                    0,
+                    0,
+                    2,
+                    4
+                ]
+            ],
+            "name": "SVD_ws1"
+        },
+        "Word2Vec": {
+            "acc": 0.9251815207162406,
+            "conf": [
+                [
+                    13897,
+                    105,
+                    0,
+                    2,
+                    1,
+                    0,
+                    589,
+                    56,
+                    0,
+                    17,
+                    124,
+                    0
+                ],
+                [
+                    246,
+                    6987,
+                    10,
+                    149,
+                    0,
+                    2,
+                    664,
+                    14,
+                    0,
+                    3,
+                    119,
+                    0
+                ],
+                [
+                    25,
+                    12,
+                    14086,
+                    105,
+                    5,
+                    21,
+                    10,
+                    0,
+                    4,
+                    148,
+                    28,
+                    0
+                ],
+                [
+                    157,
+                    197,
+                    79,
+                    4973,
+                    4,
+                    14,
+                    97,
+                    2,
+                    0,
+                    22,
+                    66,
+                    1
+                ],
+                [
+                    25,
+                    0,
+                    5,
+                    16,
+                    3704,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    1,
+                    46,
+                    16,
+                    0,
+                    13507,
+                    1,
+                    1,
+                    22,
+                    0,
+                    1,
+                    0
+                ],
+                [
+                    1627,
+                    551,
+                    4,
+                    41,
+                    0,
+                    11,
+                    24626,
+                    93,
+                    2,
+                    6,
+                    463,
+                    1
+                ],
+                [
+                    274,
+                    27,
+                    0,
+                    0,
+                    0,
+                    0,
+                    222,
+                    1000,
+                    0,
+                    1,
+                    13,
+                    0
+                ],
+                [
+                    4,
+                    0,
+                    50,
+                    6,
+                    0,
+                    78,
+                    3,
+                    0,
+                    4888,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    198,
+                    4,
+                    164,
+                    29,
+                    0,
+                    0,
+                    32,
+                    1,
+                    1,
+                    2501,
+                    12,
+                    0
+                ],
+                [
+                    487,
+                    165,
+                    11,
+                    29,
+                    0,
+                    0,
+                    721,
+                    10,
+                    1,
+                    4,
+                    16976,
+                    0
+                ],
+                [
+                    26,
+                    1,
+                    3,
+                    1,
+                    1,
+                    2,
+                    46,
+                    0,
+                    0,
+                    0,
+                    3,
+                    16
+                ]
+            ],
+            "name": "Word2Vec_ws1"
+        },
+        "GloVe": {
+            "acc": 0.9695494142125757,
+            "conf": [
+                [
+                    14790,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    7526,
+                    3,
+                    124,
+                    0,
+                    1,
+                    430,
+                    0,
+                    0,
+                    12,
+                    98,
+                    0
+                ],
+                [
+                    1,
+                    4,
+                    14149,
+                    74,
+                    5,
+                    21,
+                    11,
+                    0,
+                    24,
+                    130,
+                    25,
+                    0
+                ],
+                [
+                    0,
+                    155,
+                    91,
+                    5220,
+                    5,
+                    14,
+                    48,
+                    0,
+                    1,
+                    37,
+                    41,
+                    0
+                ],
+                [
+                    0,
+                    2,
+                    2,
+                    10,
+                    3731,
+                    5,
+                    1,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    41,
+                    6,
+                    2,
+                    13511,
+                    7,
+                    1,
+                    27,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    482,
+                    7,
+                    21,
+                    0,
+                    4,
+                    26407,
+                    17,
+                    3,
+                    22,
+                    451,
+                    10
+                ],
+                [
+                    0,
+                    12,
+                    0,
+                    1,
+                    0,
+                    0,
+                    57,
+                    1463,
+                    0,
+                    0,
+                    4,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    28,
+                    2,
+                    0,
+                    49,
+                    6,
+                    0,
+                    4943,
+                    1,
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    5,
+                    114,
+                    14,
+                    0,
+                    0,
+                    72,
+                    0,
+                    0,
+                    2714,
+                    23,
+                    0
+                ],
+                [
+                    0,
+                    97,
+                    8,
+                    41,
+                    0,
+                    1,
+                    430,
+                    0,
+                    0,
+                    32,
+                    17795,
+                    0
+                ],
+                [
+                    2,
+                    6,
+                    3,
+                    0,
+                    1,
+                    2,
+                    32,
+                    0,
+                    0,
+                    0,
+                    2,
+                    51
+                ]
+            ],
+            "name": "GloVe_ws1"
+        }
+    },
+    "confusion_matrix": [
+        [
+            14790,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            7526,
+            3,
+            124,
+            0,
+            1,
+            430,
+            0,
+            0,
+            12,
+            98,
+            0
+        ],
+        [
+            1,
+            4,
+            14149,
+            74,
+            5,
+            21,
+            11,
+            0,
+            24,
+            130,
+            25,
+            0
+        ],
+        [
+            0,
+            155,
+            91,
+            5220,
+            5,
+            14,
+            48,
+            0,
+            1,
+            37,
+            41,
+            0
+        ],
+        [
+            0,
+            2,
+            2,
+            10,
+            3731,
+            5,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0
+        ],
+        [
+            0,
+            0,
+            41,
+            6,
+            2,
+            13511,
+            7,
+            1,
+            27,
+            1,
+            0,
+            0
+        ],
+        [
+            1,
+            482,
+            7,
+            21,
+            0,
+            4,
+            26407,
+            17,
+            3,
+            22,
+            451,
+            10
+        ],
+        [
+            0,
+            12,
+            0,
+            1,
+            0,
+            0,
+            57,
+            1463,
+            0,
+            0,
+            4,
+            0
+        ],
+        [
+            0,
+            0,
+            28,
+            2,
+            0,
+            49,
+            6,
+            0,
+            4943,
+            1,
+            1,
+            0
+        ],
+        [
+            0,
+            5,
+            114,
+            14,
+            0,
+            0,
+            72,
+            0,
+            0,
+            2714,
+            23,
+            0
+        ],
+        [
+            0,
+            97,
+            8,
+            41,
+            0,
+            1,
+            430,
+            0,
+            0,
+            32,
+            17795,
+            0
+        ],
+        [
+            2,
+            6,
+            3,
+            0,
+            1,
+            2,
+            32,
+            0,
+            0,
+            0,
+            2,
+            51
+        ]
+    ],
+    "tag_labels": [
+        ".",
+        "ADJ",
+        "ADP",
+        "ADV",
+        "CONJ",
+        "DET",
+        "NOUN",
+        "NUM",
+        "PRON",
+        "PRT",
+        "VERB",
+        "X"
+    ],
+    "custom_sentence_results": {
+        "I am a Computer Science Engineer": [
+            [
+                "i",
+                "PRON"
+            ],
+            [
+                "am",
+                "VERB"
+            ],
+            [
+                "a",
+                "DET"
+            ],
+            [
+                "computer",
+                "NOUN"
+            ],
+            [
+                "science",
+                "NOUN"
+            ],
+            [
+                "engineer",
+                "NOUN"
+            ]
+        ],
+        "He likes anime": [
+            [
+                "he",
+                "PRON"
+            ],
+            [
+                "likes",
+                "VERB"
+            ],
+            [
+                "anime",
+                "NOUN"
+            ]
+        ],
+        "What is this?": [
+            [
+                "what",
+                "DET"
+            ],
+            [
+                "is",
+                "VERB"
+            ],
+            [
+                "this",
+                "DET"
+            ],
+            [
+                "?",
+                "."
+            ]
+        ],
+        "That's my laptop": [
+            [
+                "that",
+                "DET"
+            ],
+            [
+                "'s",
+                "DET"
+            ],
+            [
+                "my",
+                "DET"
+            ],
+            [
+                "laptop",
+                "NOUN"
+            ]
+        ],
+        "Look, there's an empty chair": [
+            [
+                "look",
+                "VERB"
+            ],
+            [
+                ",",
+                "."
+            ],
+            [
+                "there",
+                "ADV"
+            ],
+            [
+                "'s",
+                "ADJ"
+            ],
+            [
+                "an",
+                "DET"
+            ],
+            [
+                "empty",
+                "ADJ"
+            ],
+            [
+                "chair",
+                "NOUN"
+            ]
+        ]
+    }
+}

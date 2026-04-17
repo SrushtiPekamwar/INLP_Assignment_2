@@ -1,0 +1,30 @@
+<svg width="800" height="250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradW" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#818cf8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c084fc;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect x="20" y="85" width="120" height="80" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="80" y="125" font-family="Arial" font-size="14" fill="white" text-anchor="middle">Input Word</text>
+  <text x="80" y="145" font-family="Arial" font-size="12" fill="#94a3b8" text-anchor="middle">One-hot w(t)</text>
+
+  <line x1="140" y1="125" x2="200" y2="125" stroke="#818cf8" stroke-width="2" />
+
+  <rect x="200" y="65" width="180" height="120" rx="15" fill="url(#gradW)" />
+  <text x="290" y="115" font-family="Arial" font-size="16" font-weight="bold" fill="white" text-anchor="middle">Hidden Layer</text>
+  <text x="290" y="135" font-family="Arial" font-size="12" fill="white" text-anchor="middle">(Embedding Matrix)</text>
+  <text x="290" y="155" font-family="Arial" font-size="12" fill="white" text-anchor="middle">Dim = 200</text>
+
+  <path d="M380 125 L450 75" stroke="#c084fc" stroke-width="2" fill="none" />
+  <path d="M380 125 L450 175" stroke="#c084fc" stroke-width="2" fill="none" />
+
+  <rect x="450" y="35" width="150" height="70" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="525" y="70" font-family="Arial" font-size="14" fill="white" text-anchor="middle">Output layer</text>
+  <text x="525" y="90" font-family="Arial" font-size="12" fill="#94a3b8" text-anchor="middle">w(t-1), w(t-2)...</text>
+
+  <rect x="450" y="145" width="150" height="70" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="525" y="180" font-family="Arial" font-size="14" fill="white" text-anchor="middle">Output layer</text>
+  <text x="525" y="200" font-family="Arial" font-size="12" fill="#94a3b8" text-anchor="middle">w(t+1), w(t+2)...</text>
+</svg>

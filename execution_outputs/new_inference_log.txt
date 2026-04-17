@@ -1,0 +1,165 @@
+Loading model: GloVe_ws1
+Loading Glove...
+Successfully loaded models/pos_model_GloVe_ws1.pt
+
+Predictions:
+  the: DET
+  dataset: NOUN
+  contains: VERB
+  several: ADJ
+  outliers: NOUN
+  .: .
+Loading model: Word2Vec_ws1
+Loading embeddings/word2vec_embeddings.pt...
+Successfully loaded models/pos_model_Word2Vec_ws1.pt
+
+Predictions:
+  the: DET
+  dataset: NOUN
+  contains: VERB
+  several: ADJ
+  outliers: NOUN
+  .: .
+Loading model: SVD_ws1
+Loading embeddings/svd_embeddings.pt...
+Successfully loaded models/pos_model_SVD_ws1.pt
+
+Predictions:
+  the: DET
+  dataset: NOUN
+  contains: VERB
+  several: ADJ
+  outliers: .
+  .: .
+Loading model: GloVe_ws1
+Loading Glove...
+Successfully loaded models/pos_model_GloVe_ws1.pt
+
+Predictions:
+  she: PRON
+  specifically: ADV
+  requested: VERB
+  a: DET
+  refund: NOUN
+  .: .
+Loading model: Word2Vec_ws1
+Loading embeddings/word2vec_embeddings.pt...
+Successfully loaded models/pos_model_Word2Vec_ws1.pt
+
+Predictions:
+  she: PRON
+  specifically: ADJ
+  requested: VERB
+  a: DET
+  refund: NOUN
+  .: .
+Loading model: SVD_ws1
+Loading embeddings/svd_embeddings.pt...
+Successfully loaded models/pos_model_SVD_ws1.pt
+
+Predictions:
+  she: PRON
+  specifically: VERB
+  requested: VERB
+  a: DET
+  refund: NOUN
+  .: .
+Loading model: GloVe_ws1
+Loading Glove...
+Successfully loaded models/pos_model_GloVe_ws1.pt
+
+Predictions:
+  generative: ADJ
+  ai: NOUN
+  is: VERB
+  transforming: VERB
+  industries: NOUN
+  .: .
+Loading model: Word2Vec_ws1
+Loading embeddings/word2vec_embeddings.pt...
+Successfully loaded models/pos_model_Word2Vec_ws1.pt
+
+Predictions:
+  generative: .
+  ai: .
+  is: VERB
+  transforming: NOUN
+  industries: NOUN
+  .: .
+Loading model: SVD_ws1
+Loading embeddings/svd_embeddings.pt...
+Successfully loaded models/pos_model_SVD_ws1.pt
+
+Predictions:
+  generative: .
+  ai: .
+  is: VERB
+  transforming: .
+  industries: NOUN
+  .: .
+Loading model: GloVe_ws1
+Loading Glove...
+Successfully loaded models/pos_model_GloVe_ws1.pt
+
+Predictions:
+  please: VERB
+  verify: VERB
+  the: DET
+  credentials: NOUN
+  .: .
+Loading model: Word2Vec_ws1
+Loading embeddings/word2vec_embeddings.pt...
+Successfully loaded models/pos_model_Word2Vec_ws1.pt
+
+Predictions:
+  please: VERB
+  verify: VERB
+  the: DET
+  credentials: NOUN
+  .: .
+Loading model: SVD_ws1
+Loading embeddings/svd_embeddings.pt...
+Successfully loaded models/pos_model_SVD_ws1.pt
+
+Predictions:
+  please: VERB
+  verify: VERB
+  the: DET
+  credentials: NOUN
+  .: .
+Loading model: GloVe_ws1
+Loading Glove...
+Successfully loaded models/pos_model_GloVe_ws1.pt
+
+Predictions:
+  the: DET
+  smartphone: NOUN
+  has: VERB
+  the: DET
+  best: ADJ
+  camera: NOUN
+  .: .
+Loading model: Word2Vec_ws1
+Loading embeddings/word2vec_embeddings.pt...
+Successfully loaded models/pos_model_Word2Vec_ws1.pt
+
+Predictions:
+  the: DET
+  smartphone: NOUN
+  has: VERB
+  the: DET
+  best: ADJ
+  camera: NOUN
+  .: .
+Loading model: SVD_ws1
+Loading embeddings/svd_embeddings.pt...
+Successfully loaded models/pos_model_SVD_ws1.pt
+
+Predictions:
+  the: DET
+  smartphone: NOUN
+  has: VERB
+  the: DET
+  best: ADJ
+  camera: NOUN
+  .: .

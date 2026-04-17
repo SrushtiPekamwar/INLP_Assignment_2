@@ -1,0 +1,63 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <blur stdDeviation="3" result="blur" />
+      <composite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#0f172a" rx="20"/>
+  <text x="400" y="40" font-family="Arial" font-size="20" fill="white" text-anchor="middle" font-weight="bold">MLP POS Tagger (Full Neural Architecture)</text>
+
+  <g transform="translate(50, 100)">
+    <text y="-10" font-family="Arial" font-size="14" fill="#38bdf8" font-weight="bold">Input: Context Window</text>
+    <rect width="40" height="80" rx="5" fill="#334155" stroke="#38bdf8"/>
+    <text x="20" y="45" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Word t-1</text>
+    <rect y="100" width="40" height="80" rx="5" fill="#334155" stroke="#38bdf8" />
+    <text x="20" y="145" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Word t</text>
+    <rect y="200" width="40" height="80" rx="5" fill="#334155" stroke="#38bdf8" />
+    <text x="20" y="245" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Word t+1</text>
+    <text x="20" y="300" font-family="Arial" font-size="12" fill="#94a3b8" text-anchor="middle">Window=1</text>
+    <text x="20" y="320" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">(3 x 200D)</text>
+  </g>
+
+  <line x1="100" y1="240" x2="200" y2="240" stroke="#38bdf8" stroke-width="2" />
+  <text x="150" y="235" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">Concat (600D)</text>
+
+  <g transform="translate(220, 100)">
+    <rect width="60" height="300" rx="10" fill="#818cf8" filter="url(#glow)"/>
+    <text x="30" y="320" font-family="Arial" font-size="12" fill="white" text-anchor="middle">H1 (128)</text>
+    <circle cx="30" cy="50" r="3" fill="white" />
+    <circle cx="30" cy="150" r="3" fill="white" />
+    <circle cx="30" cy="250" r="3" fill="white" />
+  </g>
+
+  <line x1="280" y1="250" x2="330" y2="250" stroke="#818cf8" stroke-width="1" />
+
+  <g transform="translate(350, 100)">
+    <rect width="60" height="300" rx="10" fill="#a78bfa" filter="url(#glow)"/>
+    <text x="30" y="320" font-family="Arial" font-size="12" fill="white" text-anchor="middle">H2 (128)</text>
+    <circle cx="30" cy="50" r="3" fill="white" />
+    <circle cx="30" cy="150" r="3" fill="white" />
+    <circle cx="30" cy="250" r="3" fill="white" />
+  </g>
+
+  <line x1="410" y1="250" x2="460" y2="250" stroke="#a78bfa" stroke-width="1" />
+
+  <g transform="translate(480, 100)">
+    <rect width="60" height="300" rx="10" fill="#c084fc" filter="url(#glow)"/>
+    <text x="30" y="320" font-family="Arial" font-size="12" fill="white" text-anchor="middle">H3 (128)</text>
+    <circle cx="30" cy="50" r="3" fill="white" />
+    <circle cx="30" cy="150" r="3" fill="white" />
+    <circle cx="30" cy="250" r="3" fill="white" />
+  </g>
+
+  <line x1="540" y1="250" x2="600" y2="250" stroke="#f472b6" stroke-width="2" />
+
+  <g transform="translate(620, 150)">
+    <rect width="100" height="200" rx="15" fill="#f472b6" filter="url(#glow)"/>
+    <text x="50" y="100" font-family="Arial" font-size="16" font-weight="bold" fill="white" text-anchor="middle">Softmax</text>
+    <text x="50" y="125" font-family="Arial" font-size="12" fill="white" text-anchor="middle">12 Tags</text>
+  </g>
+
+  <text x="400" y="550" font-family="Arial" font-size="14" fill="#94a3b8" text-anchor="middle">Adam Optimizer | LR = 0.001 | 3 Hidden Layers</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg width="800" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <blur stdDeviation="3" result="blur" />
+      <composite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="svdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="white" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0f172a" rx="20"/>
+  <text x="400" y="30" font-family="Arial" font-size="20" fill="white" text-anchor="middle" font-weight="bold">SVD Logic: Matrix Decomposition as Neural Feature Extraction</text>
+
+  <rect x="50" y="100" width="100" height="150" fill="none" stroke="#38bdf8" stroke-width="2" />
+  <text x="100" y="270" font-family="Arial" font-size="12" fill="#38bdf8" text-anchor="middle">Co-occurrence (X)</text>
+  <text x="100" y="290" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">Window Size = 9</text>
+  <text x="100" y="310" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">|V| x |V| (13k x 13k)</text>
+
+  <text x="175" y="180" font-family="Arial" font-size="30" fill="white">=</text>
+
+  <rect x="220" y="100" width="60" height="150" fill="url(#svdGrad)" filter="url(#glow)" />
+  <text x="250" y="270" font-family="Arial" font-size="12" fill="white" text-anchor="middle">U (Entities)</text>
+  <text x="250" y="290" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">|V| x K</text>
+
+  <rect x="300" y="100" width="60" height="60" fill="#818cf8" filter="url(#glow)" />
+  <text x="330" y="180" font-family="Arial" font-size="12" fill="white" text-anchor="middle">Σ (Weights)</text>
+  <text x="330" y="200" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">K x K</text>
+
+  <rect x="380" y="100" width="150" height="60" fill="#c084fc" filter="url(#glow)" />
+  <text x="455" y="180" font-family="Arial" font-size="12" fill="white" text-anchor="middle">Vᵀ (Components)</text>
+  <text x="455" y="200" font-family="Arial" font-size="10" fill="#94a3b8" text-anchor="middle">K x |V|</text>
+
+  <line x1="550" y1="180" x2="600" y2="180" stroke="white" stroke-width="2" marker-end="url(#arrowhead)" />
+
+  <circle cx="680" cy="180" r="40" fill="#f472b6" filter="url(#glow)" />
+  <text x="680" y="240" font-family="Arial" font-size="14" fill="white" text-anchor="middle" font-weight="bold">Embedding Pool</text>
+  <text x="680" y="260" font-family="Arial" font-size="12" fill="#fb7185" text-anchor="middle">Dim = 200 (K)</text>
+</svg>

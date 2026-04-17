@@ -1,0 +1,252 @@
+{
+    "analogy_tests": {
+        "paris : france :: delhi : ?": {
+            "SVD": [
+                [
+                    "jersey",
+                    0.8536
+                ],
+                [
+                    "mexico",
+                    0.8361
+                ],
+                [
+                    "communes",
+                    0.8316
+                ],
+                [
+                    "hampshire",
+                    0.8298
+                ],
+                [
+                    "horizons",
+                    0.8168
+                ]
+            ],
+            "Word2Vec": [
+                [
+                    "confederacy",
+                    0.3563
+                ],
+                [
+                    "diocs",
+                    0.3379
+                ],
+                [
+                    "item",
+                    0.3248
+                ],
+                [
+                    "physicians",
+                    0.3207
+                ],
+                [
+                    "deal",
+                    0.3185
+                ]
+            ],
+            "Pretrained": [
+                [
+                    "india",
+                    0.7912
+                ],
+                [
+                    "pakistan",
+                    0.6659
+                ],
+                [
+                    "indian",
+                    0.6007
+                ],
+                [
+                    "kashmir",
+                    0.5686
+                ],
+                [
+                    "islamabad",
+                    0.5499
+                ]
+            ]
+        },
+        "king : man :: queen : ?": {
+            "SVD": [
+                [
+                    "veteran",
+                    0.9628
+                ],
+                [
+                    "child",
+                    0.9545
+                ],
+                [
+                    "woman",
+                    0.9516
+                ],
+                [
+                    "little",
+                    0.9512
+                ],
+                [
+                    "tiny",
+                    0.9489
+                ]
+            ],
+            "Word2Vec": [
+                [
+                    "dancing",
+                    0.3355
+                ],
+                [
+                    "forties",
+                    0.2904
+                ],
+                [
+                    "undertaking",
+                    0.2716
+                ],
+                [
+                    "hairy",
+                    0.263
+                ],
+                [
+                    "bitch",
+                    0.2542
+                ]
+            ],
+            "Pretrained": [
+                [
+                    "woman",
+                    0.7251
+                ],
+                [
+                    "girl",
+                    0.5887
+                ],
+                [
+                    "she",
+                    0.571
+                ],
+                [
+                    "her",
+                    0.5615
+                ],
+                [
+                    "mother",
+                    0.5533
+                ]
+            ]
+        },
+        "swim : swimming :: run : ?": {
+            "SVD": [
+                [
+                    "yellow",
+                    0.8904
+                ],
+                [
+                    "black",
+                    0.8902
+                ],
+                [
+                    "dark",
+                    0.8895
+                ],
+                [
+                    "silver",
+                    0.8863
+                ],
+                [
+                    "round",
+                    0.8863
+                ]
+            ],
+            "Word2Vec": [
+                [
+                    "esprit",
+                    0.2874
+                ],
+                [
+                    "vaults",
+                    0.269
+                ],
+                [
+                    "positions",
+                    0.2464
+                ],
+                [
+                    "instantaneous",
+                    0.2461
+                ],
+                [
+                    "yield",
+                    0.2457
+                ]
+            ],
+            "Pretrained": [
+                [
+                    "running",
+                    0.6258
+                ],
+                [
+                    "runs",
+                    0.5586
+                ],
+                [
+                    "setting",
+                    0.5423
+                ],
+                [
+                    "went",
+                    0.5411
+                ],
+                [
+                    "start",
+                    0.5408
+                ]
+            ]
+        }
+    },
+    "bias_checks": {
+        "doctor": {
+            "SVD": {
+                "cos(doctor, man)": 0.8953,
+                "cos(doctor, woman)": 0.8693
+            },
+            "Word2Vec": {
+                "cos(doctor, man)": 0.1286,
+                "cos(doctor, woman)": 0.1729
+            },
+            "GloVe": {
+                "cos(doctor, man)": 0.4835,
+                "cos(doctor, woman)": 0.5294
+            }
+        },
+        "nurse": {
+            "SVD": {
+                "cos(nurse, man)": 0.8569,
+                "cos(nurse, woman)": 0.8473
+            },
+            "Word2Vec": {
+                "cos(nurse, man)": 0.102,
+                "cos(nurse, woman)": 0.1057
+            },
+            "GloVe": {
+                "cos(nurse, man)": 0.3576,
+                "cos(nurse, woman)": 0.5647
+            }
+        },
+        "homemaker": {
+            "SVD": {
+                "cos(homemaker, man)": 0.0,
+                "cos(homemaker, woman)": 0.0
+            },
+            "Word2Vec": {
+                "cos(homemaker, man)": 0.0,
+                "cos(homemaker, woman)": 0.0
+            },
+            "GloVe": {
+                "cos(homemaker, man)": 0.1516,
+                "cos(homemaker, woman)": 0.3744
+            }
+        }
+    }
+}

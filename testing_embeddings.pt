@@ -1,0 +1,17 @@
+import torch
+
+embeddings = torch.load("svd_embeddings.pt")
+vocab = torch.load("svd_vocab.pt")
+
+word2id = vocab["word2id"]
+id2word = vocab["id2word"]
+
+print("Embedding shape:", embeddings.shape)
+
+for i in range(10):
+    word = id2word[i]
+    embedding = embeddings[i]
+
+    print("Word:", word)
+    print("Embedding:", embedding[:10])  # first 10 dimensions
+    print()

@@ -1,0 +1,548 @@
+{
+    "SVD": [
+        {
+            "context": [
+                "got",
+                "to",
+                "dancing"
+            ],
+            "predicted": "ADP",
+            "actual": "PRT"
+        },
+        {
+            "context": [
+                "tiny",
+                "dancing",
+                "step"
+            ],
+            "predicted": "NOUN",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "pick",
+                "up",
+                "strange"
+            ],
+            "predicted": "PRT",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "say",
+                "to",
+                "hell"
+            ],
+            "predicted": "PRT",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "to",
+                "hell",
+                "with"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "had",
+                "together",
+                "and"
+            ],
+            "predicted": "VERB",
+            "actual": "ADV"
+        },
+        {
+            "context": [
+                "sandburg",
+                "to",
+                "pose"
+            ],
+            "predicted": "ADP",
+            "actual": "PRT"
+        },
+        {
+            "context": [
+                "memory",
+                "that",
+                "phase"
+            ],
+            "predicted": "ADP",
+            "actual": "DET"
+        },
+        {
+            "context": [
+                "without",
+                "beginning",
+                "and"
+            ],
+            "predicted": "ADJ",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "and",
+                "without",
+                "end"
+            ],
+            "predicted": "DET",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "an",
+                "upright",
+                "heater"
+            ],
+            "predicted": "ADJ",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "notably",
+                "along",
+                "routes"
+            ],
+            "predicted": "ADV",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "of",
+                "east",
+                "greenwich"
+            ],
+            "predicted": "NOUN",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "greenwich",
+                "appropriate",
+                "sums"
+            ],
+            "predicted": "ADJ",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "county",
+                "memorial",
+                "hospital"
+            ],
+            "predicted": "NOUN",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "a",
+                "regional",
+                "facility"
+            ],
+            "predicted": "NOUN",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "of",
+                "us",
+                "in"
+            ],
+            "predicted": "NOUN",
+            "actual": "PRON"
+        },
+        {
+            "context": [
+                "chose",
+                "to",
+                "devote"
+            ],
+            "predicted": "ADP",
+            "actual": "PRT"
+        },
+        {
+            "context": [
+                "a",
+                "barely",
+                "controlled"
+            ],
+            "predicted": "ADJ",
+            "actual": "ADV"
+        },
+        {
+            "context": [
+                "the",
+                "continuing",
+                "threat"
+            ],
+            "predicted": "NOUN",
+            "actual": "VERB"
+        }
+    ],
+    "Word2Vec": [
+        {
+            "context": [
+                "a",
+                "little",
+                "tiny"
+            ],
+            "predicted": "ADV",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "tiny",
+                "dancing",
+                "step"
+            ],
+            "predicted": "ADJ",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "pick",
+                "up",
+                "strange"
+            ],
+            "predicted": "PRT",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "under",
+                "leave",
+                "to"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "without",
+                "beginning",
+                "and"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "an",
+                "upright",
+                "heater"
+            ],
+            "predicted": "ADJ",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "greenwich",
+                "appropriate",
+                "sums"
+            ],
+            "predicted": "ADJ",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "people",
+                "like",
+                "the"
+            ],
+            "predicted": "VERB",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "with",
+                "more",
+                "or"
+            ],
+            "predicted": "ADV",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "or",
+                "less",
+                "stealth"
+            ],
+            "predicted": "ADV",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "main",
+                "shopping",
+                "district"
+            ],
+            "predicted": "NOUN",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "his",
+                "opening",
+                "remarks"
+            ],
+            "predicted": "NOUN",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "be",
+                "better",
+                "bus"
+            ],
+            "predicted": "ADV",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "to",
+                "one",
+                "who"
+            ],
+            "predicted": "NUM",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "lot",
+                "all",
+                "through"
+            ],
+            "predicted": "PRT",
+            "actual": "ADV"
+        },
+        {
+            "context": [
+                "leader",
+                "busily",
+                "trying"
+            ],
+            "predicted": "VERB",
+            "actual": "ADV"
+        },
+        {
+            "context": [
+                "preparations",
+                "indicative",
+                "of"
+            ],
+            "predicted": "NOUN",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "rocked",
+                "comfortably",
+                "with"
+            ],
+            "predicted": "VERB",
+            "actual": "ADV"
+        },
+        {
+            "context": [
+                "depth",
+                "so",
+                "as"
+            ],
+            "predicted": "ADV",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "a",
+                "crack",
+                "corps"
+            ],
+            "predicted": "VERB",
+            "actual": "ADJ"
+        }
+    ],
+    "GloVe": [
+        {
+            "context": [
+                "got",
+                "to",
+                "dancing"
+            ],
+            "predicted": "ADP",
+            "actual": "PRT"
+        },
+        {
+            "context": [
+                "a",
+                "hummed",
+                "tune"
+            ],
+            "predicted": "ADV",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "hummed",
+                "tune",
+                "that"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "hardly",
+                "notice",
+                ","
+            ],
+            "predicted": "NOUN",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "pick",
+                "up",
+                "strange"
+            ],
+            "predicted": "PRT",
+            "actual": "ADP"
+        },
+        {
+            "context": [
+                "to",
+                "hell",
+                "with"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "under",
+                "leave",
+                "to"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "my",
+                "remarks",
+                ","
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "memory",
+                "that",
+                "phase"
+            ],
+            "predicted": "PRON",
+            "actual": "DET"
+        },
+        {
+            "context": [
+                "without",
+                "beginning",
+                "and"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "she",
+                "pretty",
+                "''"
+            ],
+            "predicted": "ADV",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "an",
+                "upright",
+                "heater"
+            ],
+            "predicted": "ADJ",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "and",
+                "23a",
+                "."
+            ],
+            "predicted": "NOUN",
+            "actual": "NUM"
+        },
+        {
+            "context": [
+                "also",
+                "dishes",
+                "up"
+            ],
+            "predicted": "NOUN",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "greenwich",
+                "appropriate",
+                "sums"
+            ],
+            "predicted": "ADJ",
+            "actual": "VERB"
+        },
+        {
+            "context": [
+                "communications",
+                "supplement",
+                "to"
+            ],
+            "predicted": "VERB",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "and",
+                "westerly",
+                ")"
+            ],
+            "predicted": "ADJ",
+            "actual": "NOUN"
+        },
+        {
+            "context": [
+                "be",
+                "underfoot",
+                "every"
+            ],
+            "predicted": "VERB",
+            "actual": "ADV"
+        },
+        {
+            "context": [
+                "so",
+                "challenging",
+                "''"
+            ],
+            "predicted": "VERB",
+            "actual": "ADJ"
+        },
+        {
+            "context": [
+                "people",
+                "like",
+                "the"
+            ],
+            "predicted": "VERB",
+            "actual": "ADP"
+        }
+    ]
+}

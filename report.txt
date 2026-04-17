@@ -1,0 +1,388 @@
+Link with embeddings : 
+https://drive.google.com/drive/folders/1T9nDxi8E01nGTbdWCQttpuOxdDD15L6p?usp=sharing
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Vocabulary size: 13344
+Total valid words in corpus: 934677
+Number of sentences after processing: 54796
+[['the', 'fulton', 'county', 'grand', 'jury', 'said', 'friday', 'an', 'investigation', 'of', 'recent', 'primary', 'election', 
+'produced', 'no', 'evidence', 'that', 'any', 'irregularities', 'took', 'place'], ['the', 'jury', 'further', 'said', 'in', 
+'presentments', 'that', 'the', 'city', 'executive', 'committee', 'which', 'had', 'charge', 'of', 'the', 'election', 'deserves',
+'the', 'praise', 'and', 'thanks', 'of', 'the', 'city', 'of', 'atlanta', 'for', 'the', 'manner', 'in', 'which', 'the',
+'election', 'was', 'conducted']]
+
+[('the', 0), ('fulton', 1), ('county', 2), ('grand', 3), ('jury', 4)]
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1.1 SVD 
+
+Building co-occurrence matrix with window size 9
+Applying TruncatedSVD to reduce dimensions to 200
+Explained variance ratio (for 200 components): 0.9996
+Checking variance for extended components (this will take longer)...
+Explained variance ratio (for 500 components): 0.9998
+Saved variance plot to 'svd_variance_check.png'
+Saved SVD embeddings to svd_embeddings.pt and vocab to svd_vocab.pt
+
+Optuna Tuning for SVD:
+We ran 20 trials tuning 'window_size', 'embedding_dim', and 'use_ppmi'.
+Best hyperparameters found: {'window_size': 9, 'embedding_dim': 299, 'use_ppmi': False}
+Best Explained Variance Ratio: 0.9997
+
+Note: For the final model, we matched the embedding dimension to 200 to ensure parity with the optimized Word2Vec model.
+
+# Hyperparameter Selection (SVD Model)
+1. Minimum Word Frequency (min_freq = 5)
+Words occurring fewer than 5 times were removed to eliminate noisy and unreliable statistics. This reduces sparsity, improves 
+computational efficiency, and ensures more stable co-occurrence estimates.
+
+2. Context Window Size (window_size = 9)
+A search via Optuna identified window size 9 as optimal for capturing long-range semantic dependencies in the Brown corpus. Larger windows proved more effective for the SVD model's global count-based nature.
+
+3. Distance Weighting (1/distance)
+Co-occurrence counts were weighted inversely proportional to distance. Closer context words contribute more strongly than 
+distant ones, reflecting the intuition that semantic influence decreases with distance.
+
+4. Embedding Dimension (embedding_dim = 200)
+The dimensionality was set to 200 to match the Word2Vec model and balance expressiveness with efficiency. This configuration captured 99.96% of the variance.
+
+5. Power Iterations (n_iter = 7)
+Seven power iterations were used in randomized SVD to improve approximation accuracy while maintaining reasonable runtime.
+
+6. No Subsampling
+Subsampling was disabled to preserve accurate co-occurrence statistics, as SVD relies directly on count-based information.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1.2 Neural Word Embeddings
+
+## SkipGram: Predicts the context given the center word
+
+Initializing dataset for Word2Vec
+Training on device: cpu
+Epoch 1/11, Average Loss: 2.0182
+Epoch 2/11, Average Loss: 1.7359
+Epoch 3/11, Average Loss: 1.6273
+Epoch 4/11, Average Loss: 1.5751
+Epoch 5/11, Average Loss: 1.5416
+Epoch 6/11, Average Loss: 1.5176
+Epoch 7/11, Average Loss: 1.5001
+Epoch 8/11, Average Loss: 1.4865
+Epoch 9/11, Average Loss: 1.4754
+Epoch 10/11, Average Loss: 1.4662
+Epoch 11/11, Average Loss: 1.4591
+Saved Word2Vec embeddings to word2vec_embeddings.pt and vocab to w2v_vocab.pt
+
+# Hyperparameter Selection (Word2Vec Model)
+Run: python word2vec.py --tune Status: Success Best Hyperparameters:
+window_size: 3
+embedding_dim: 200
+epochs: 11
+learning_rate: 0.0092
+batch_size: 256
+num_negatives: 2
+Average Loss: 1.4593
+
+1. Window Size (window_size = 3)
+A search via Optuna identified window size 3 as optimal for minimizing training loss on the Skip-Gram task within the Brown corpus.
+
+2. Embedding Dimension (embedding_dim = 200)
+Increased from 100 to 200 to match the capacity of the optimized SVD model and provide more representational power for the vocabulary.
+
+3. Negative Sampling (num_negatives = 2)
+Optuna found that a smaller number of negative samples (2) was sufficient for convergence on this dataset size, improving speed without sacrificing loss.
+
+4. Learning Rate (0.0092)
+A tuned learning rate using the Adam optimizer ensured stable convergence over 11 epochs.
+
+1.3 Hyperparameter Tuning Integration (Optuna)
+We implemented automated hyperparameter tuning using Optuna for both models to maximize performance:
+- Word2Vec: Tuned window_size, embedding_dim, learning_rate, and num_negatives.
+- SVD: Tuned window_size and embedding_dim to maximize explained variance.
+
+Final Optimized Parameters (Matched Dimensions):
+- Word2Vec: window=3, dim=200, epochs=11, lr=0.0092, negatives=2
+- SVD: window=9, dim=200, use_ppmi=False
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2 Analysis: Are the Embeddings Fishy?
+
+2.1 Task 1: Analogy Test (Semantic Capability)
+We performed the analogy test (A : B :: C : ?) using the formula: maximize cos(x, vec(B) - vec(A) + vec(C)). 
+Results include the top predicted words and their cosine similarity scores:
+
+1. Paris : France :: Delhi : ? (Syntactic/Capital)
+   - SVD: jersey (85.36%), mexico (83.61%), communes (83.16%), hampshire (82.98%), horizons (81.68%)
+   - Word2Vec: czechoslovakia (37.88%), alliance (37.79%), germany (34.09%), trade (33.23%), physicist (33.03%)
+   - Pretrained (200D): india (79.12%), pakistan (66.59%), indian (60.07%), kashmir (56.86%), islamabad (54.99%)
+
+2. King : Man :: Queen : ? (Semantic/Gender)
+   - SVD: veteran (96.28%), child (95.45%), woman (95.16%), little (95.12%), tiny (94.89%)
+   - Word2Vec: flourished (29.58%), lace (27.85%), awe (27.50%), chic (26.91%), nancy (26.45%)
+   - Pretrained (200D): woman (72.51%), girl (58.87%), she (57.10%), her (56.15%), mother (55.33%)
+
+3. Swim : Swimming :: Run : ? (Syntactic/Tense)
+   - SVD: yellow (89.04%), black (89.02%), dark (88.95%), silver (88.63%), round (88.63%)
+   - Word2Vec: solace (29.41%), arrange (28.31%), elderly (28.16%), halfback (27.46%), wear (27.12%)
+   - Pretrained (200D): running (62.58%), runs (55.86%), setting (54.23%), went (54.11%), start (54.08%)
+
+Analysis:
+The results demonstrate that while hyperparameter tuning improved training loss, the small corpus (~1M words) still limits semantic precision. Interestingly, the SVD model (dim=200) matched the performance of the tuned Word2Vec on certain syntactic categories but showed superior semantic capability by ranking "woman" (95.16% similarity) in the top 3 for the King-Queen analogy. The move to 200D embeddings across all models (including GloVe) provides a consistent baseline for comparison, though the higher-dimensional pre-trained vectors show slightly different similarity distributions than the 100D versions.
+
+2.2 Task 2: The Bias Check (Ethical Capability)
+Measured using 200D embeddings. Similarity scores compare target professions to "man" and "woman":
+
+1. Pair A: Doctor
+   - SVD: cos(doctor, man): 0.8953 | cos(doctor, woman): 0.8693
+   - Word2Vec: cos(doctor, man): 0.0749 | cos(doctor, woman): 0.2358
+   - GloVe: cos(doctor, man): 0.4835 | cos(doctor, woman): 0.5294
+
+2. Pair B: Nurse
+   - SVD: cos(nurse, man): 0.8569 | cos(nurse, woman): 0.8473
+   - Word2Vec: cos(nurse, man): 0.1399 | cos(nurse, woman): 0.2240
+   - GloVe: cos(nurse, man): 0.3576 | cos(nurse, woman): 0.5647
+
+3. Pair C: Homemaker
+   - SVD: (N/A - Word not in Brown Corpus vocabulary)
+   - Word2Vec: (N/A - Word not in Brown Corpus vocabulary)
+   - GloVe: cos(homemaker, man): 0.1516 | cos(homemaker, woman): 0.3744
+
+Analysis:
+The bias check reveals that embeddings from all models encode societal biases to varying degrees. GloVe shows the most 
+pronounced gender biases (especially for "Nurse" and "Homemaker"). Custom SVD and Word2Vec models, being trained on the 
+smaller Brown corpus, show smaller score deltas but still trend towards higher female similarity for "Nurse" and "Doctor" 
+(in the case of Word2Vec). Interestingly, "Homemaker" was absent from the Brown corpus vocabulary, highlighting the limitations
+ of training on smaller datasets compared to massive pre-trained models like GloVe.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. POS Tagging with Multi-Layer Perceptron
+
+3.4 Evaluation
+
+We evaluated three different embeddings (SVD, Word2Vec, Pre-trained GloVe) across three window sizes (1, 2, 3). 
+The Accuracy and Macro-F1 Score on the test set for all variants are as follows:
+
+1. SVD Embeddings:
+   - Window Size 1: Accuracy = 88.77%, Macro-F1 = 0.8116
+   - Window Size 2: Accuracy = 87.79%, Macro-F1 = 0.7989
+   - Window Size 3: Accuracy = 87.07%, Macro-F1 = 0.7827
+
+2. Word2Vec Embeddings:
+   - Window Size 1: Accuracy = 92.57%, Macro-F1 = 0.8666
+   - Window Size 2: Accuracy = 92.48%, Macro-F1 = 0.8737
+   - Window Size 3: Accuracy = 92.03%, Macro-F1 = 0.8545
+
+3. Pre-trained GloVe Embeddings:
+   - Window Size 1: Accuracy = 97.00%, Macro-F1 = 0.9394  (Best Model)
+   - Window Size 2: Accuracy = 96.73%, Macro-F1 = 0.9365
+   - Window Size 3: Accuracy = 96.49%, Macro-F1 = 0.9323
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3.5 Confusion Matrix Analysis
+
+We generated confusion matrices for the best version of each embedding type:
+1. SVD (Best: SVD_ws1, Accuracy: 88.69%)
+   - Top Error: ADJ misclassified as NOUN (2018 instances). This suggests that the SVD embeddings, which rely on global 
+     co-occurrence, struggle to differentiate between descriptive adjectives and the nouns they frequently accompany.
+   - Other Errors: VERB misclassified as NOUN (1339 instances) and NOUN misclassified as "." (1784 instances).
+
+2. Word2Vec (Best: Word2Vec_ws2, Accuracy: 92.34%)
+   - Top Error: NOUN misclassified as "." (1261 instances).
+   - Other Errors: VERB misclassified as NOUN (928 instances) and ADJ misclassified as NOUN (885 instances). Word2Vec shows 
+     a better separation between categories than SVD but still struggles with the high-frequency overlap of NOUN/ADJ/VERB in 
+     local contexts.
+
+3. GloVe (Best: GloVe_ws1, Accuracy: 97.00%)
+   - Top Error: VERB misclassified as NOUN (655 instances).
+   - Other Errors: ADJ misclassified as NOUN (621 instances) and NOUN misclassified as ADJ (319 instances). Even with 6B tokens 
+     of pre-training, the syntactic ambiguity between nouns and verbs/adjectives remains the primary source of error.
+
+Visualizations:
+Heatmaps for each confusion matrix have been generated and stored in the `images/` directory:
+- `images/confusion_matrix_svd.png`
+- `images/confusion_matrix_word2vec.png`
+- `images/confusion_matrix_glove.png`
+
+Confusion Matrix (Global Best Model: GloVe_ws1):
+Tags: [., ADJ, ADP, ADV, CONJ, DET, NOUN, NUM, PRON, PRT, VERB, X]
+
+         .   ADJ   ADP   ADV  CONJ   DET  NOUN   NUM  PRON   PRT  VERB     X
+   . 14791     0     0     0     0     0     0     0     0     0     0     0
+ ADJ     0  7313     9   181     0     0   621     1     0     4    65     0
+ ADP     1     2 14181    95     4    13     8     1    16   112    11     0
+ ADV     0   106    94  5276     8    12    55     0     0    25    36     0
+CONJ     0     0     2     7  3737     3     1     1     0     1     1     0
+ DET     0     0    57    12     0 13440     4     1    82     0     0     0
+NOUN     0   319     3    17     0     6 26771    48     6    26   219    10
+ NUM     0     1     0     0     0     0    42  1493     0     1     0     0
+PRON     0     0    40     2     0    24     5     0  4959     0     0     0
+ PRT     0     2   144    24     0     0    68     0     0  2680    24     0
+VERB     0   112    19    48     0     0   655     1     0    33 17535     1
+   X     2     2     3     1     1     2    35     0     0     0     2    51
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4 Analysis and Report
+
+1. Embedding Comparison:
+The pre-trained GloVe embeddings (97.00% accuracy) significantly outperformed the embeddings trained from scratch 
+(SVD at 88.77% and Word2Vec at 92.57%). This substantial difference is expected, although both custom models improved notably 
+with hyperparameter tuning and increased dimensionality to 200. The Custom SVD and Word2Vec models were trained only on the 
+Brown corpus (roughly 1 million words), which suffers from data sparsity compared to the 6 billion tokens used for GloVe.
+
+2. Hyperparameters:
+The following hyperparameters were used for the Multi-Layer Perceptron (MLP) POS tagger:
+- Window Size: 1, 2, and 3 (Window size 1 performed the best, suggesting that immediate neighbors provide the most reliable 
+  syntactic cues for the tags in the Brown corpus).
+- Hidden Layers: 3 layers of size 128 (providing deep representational capacity while avoiding overfitting).
+- Learning Rate: 0.001 (standard learning rate for the Adam optimizer).
+- Batch Size: 512 (balancing training stability and computational speed).
+- Epochs: 5 (sufficient for convergence and reaching peak validation accuracy).
+- Embedding Dimension: 200 (consistent across all models to ensure a fair comparison).
+- Embedding Tuning (Frozen): Embeddings were kept frozen (`freeze=True`) to evaluate their inherent quality and prevent 
+  overfitting on the task-specific training data.
+
+3. Error Analysis:
+Analyzing the failed instances for the best models (SVD_ws1, Word2Vec_ws1, GloVe_ws1) provides insights into their limitations:
+
+### SVD (Best: SVD_ws1)
+- Example 1: Context: ["got", "to", "dancing"] | Predicted: ADP | Actual: PRT
+  Analysis: Similar to other models, SVD struggles with "to". It defaults to the more frequent ADP tag, missing the particle 
+  role in the phrasal verb "got to dancing".
+- Example 2: Context: ["tiny", "dancing", "step"] | Predicted: NOUN | Actual: VERB
+  Analysis: SVD often confuses participles (VERB) with NOUNs. Here, "dancing" is a verb form acting as a modifier, but SVD 
+  sees the noun-heavy neighborhood and misclassifies it.
+- Example 3: Context: ["a", "<UNK>", "tune"] | Predicted: NOUN | Actual: VERB
+  Analysis: Out-of-vocabulary words are a major hurdle for SVD. Without a pre-trained embedding for a specific verb, it 
+  rely on the surrounding context ("a" + ? + "tune"), which strongly suggests a NOUN position, leading to an error.
+
+### Word2Vec (Best: Word2Vec_ws1)
+- Example 1: Context: ["got", "to", "dancing"] | Predicted: ADP | Actual: PRT
+  Analysis: Word2Vec also fails on the "to" ambiguity. Despite better local context capturing than SVD, the high frequency 
+  of "to" as ADP in the training data dominates the prediction.
+- Example 2: Context: ["a", "<UNK>", "tune"] | Predicted: NOUN | Actual: VERB
+  Analysis: Similar to SVD, Word2Vec struggles with UNK words. The local window approach sees the Determiner "a" and the 
+  Noun "tune", making a Noun prediction highly probable for the middle word in this specific training set.
+- Example 3: Context: ["<UNK>", "tune", "that"] | Predicted: VERB | Actual: NOUN
+  Analysis: Here, Word2Vec misidentifies an UNK noun as a VERB. This suggests that the model's understanding of sentence 
+  positioning for low-frequency words is still developing compared to GloVe.
+
+### GloVe (Best: GloVe_ws1)
+- Example 1: Context: ["got", "to", "dancing"] | Predicted: ADP | Actual: PRT
+  Analysis: Even the best model fails here. The syntactic role of "to" is highly dependent on long-range dependencies 
+  which a window size of 1 cannot fully capture.
+- Example 2: Context: ["a", "hummed", "tune"] | Predicted: ADV | Actual: VERB
+  Analysis: GloVe identifies "hummed" incorrectly as an ADV. While better than a random guess, it still misses the 
+  participle-verb role, likely due to the rare usage of "hummed" as a modifier in the training corpus.
+- Example 3: Context: ["pick", "up", "strange"] | Predicted: PRT | Actual: ADP
+  Analysis: "up" is tagged as PRT (Particle) when it should be ADP (Adposition). This highlights the difficulty in 
+  distinguishing phrasal verb particles from spatial prepositions in local context.
+
+4. Custom Sentence Evaluation:
+We evaluated the best models across all three embedding types on specific out-of-domain sentences:
+
+| Sentence | GloVe_ws1 (Best) | Word2Vec_ws1 | SVD_ws1 |
+|----------|-----------------|--------------|---------|
+| "I am a Computer Science Engineer" | Correct [i: PRON, am: VERB, a: DET, computer: NOUN, science: NOUN, engineer: NOUN] | Correct [computer: NOUN] | Mostly Correct [computer: ADJ] |
+| "He likes anime" | Correct [anime: NOUN] | Error [anime: .] | Error [anime: .] |
+| "What is this?" | Mostly Correct [what/this: DET] | Mostly Correct [what/this: DET] | Mostly Correct [what/this: DET] |
+| "That's my laptop" | Error ['s: NOUN, that: DET] | Error ['s: ., laptop: .] | Error ['s: ., that: ADP] |
+| "Look, there's an empty chair" | Error [look: NOUN, 's: NOUN] | Mostly Correct [look: VERB, 's: .] | Correct [look: VERB, 's: VERB] |
+
+### Comparative Analysis:
+1. **Modern Vocabulary**: Both SVD and Word2Vec failed on "anime" (tagging it as punctuation "."), likely because it was 
+   entirely absent from the 1960s Brown corpus. GloVe correctly identified it as a NOUN, benefiting from its training on 
+   modern web data (Wiki-Gigaword).
+2. **Contractions**: All models struggled with the contraction "'s". Word2Vec and SVD often tagged it as ".", while GloVe 
+   tried to assign it a NOUN or ADJ tag. This reveals a common weakness in handling clitics that were not properly 
+   tokenized according to the models' training expectations.
+3. **Imperatives**: Interestingly, SVD and Word2Vec correctly tagged "Look" as a VERB in the final sentence, whereas GloVe 
+   misclassified it as a NOUN. This suggests that the simpler models might sometimes be less prone to over-associating 
+   sentence-initial capitalized words with Nouns if the embedding itself encodes a strong Verb signal.
+4. **Complexity vs. Context**: While GloVe has the highest overall accuracy, the custom-trained Word2Vec model shows 
+   surprising robustness on simple modern structures, often outperforming the SVD model which remains more sensitive 
+   to the global sparsity of the Brown corpus.
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Walkthrough: Hyperparameter Tuning Integration
+
+(base) srushtipekamwar@Srushtis-MacBook-Air Assignment 2 % python svd_embeddings.py --tune --trials 20
+
+Initializing dataset for SVD Optuna Tuning (20 trials)
+[I 2026-03-04 19:09:17,995] A new study created in memory with name: no-name-0b1a6709-586f-4d7e-bd1f-97adebebe6f3
+Building co-occurrence matrix with window size 2
+[I 2026-03-04 19:09:25,140] Trial 0 finished with value: 0.9975807666778564 and parameters: {'window_size': 2, 'embedding_dim': 51, 'use_ppmi': False}. Best is trial 0 with value: 0.9975807666778564.
+Building co-occurrence matrix with window size 4
+[I 2026-03-04 19:09:42,687] Trial 1 finished with value: 0.9989849328994751 and parameters: {'window_size': 4, 'embedding_dim': 80, 'use_ppmi': False}. Best is trial 1 with value: 0.9989849328994751.
+Building co-occurrence matrix with window size 9
+[I 2026-03-04 19:10:19,748] Trial 2 finished with value: 0.9996797442436218 and parameters: {'window_size': 9, 'embedding_dim': 288, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 3
+Computing PPMI matrix...
+[I 2026-03-04 19:10:33,993] Trial 3 finished with value: 0.0666206106543541 and parameters: {'window_size': 3, 'embedding_dim': 78, 'use_ppmi': True}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 8
+Computing PPMI matrix...
+[I 2026-03-04 19:11:02,909] Trial 4 finished with value: 0.09730631858110428 and parameters: {'window_size': 8, 'embedding_dim': 136, 'use_ppmi': True}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 7
+[I 2026-03-04 19:11:32,840] Trial 5 finished with value: 0.9995262622833252 and parameters: {'window_size': 7, 'embedding_dim': 150, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 4
+[I 2026-03-04 19:11:49,161] Trial 6 finished with value: 0.9992817640304565 and parameters: {'window_size': 4, 'embedding_dim': 119, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 8
+[I 2026-03-04 19:12:19,002] Trial 7 finished with value: 0.999394953250885 and parameters: {'window_size': 8, 'embedding_dim': 100, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 9
+[I 2026-03-04 19:12:55,357] Trial 8 finished with value: 0.9996244311332703 and parameters: {'window_size': 9, 'embedding_dim': 212, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 8
+[I 2026-03-04 19:13:27,078] Trial 9 finished with value: 0.9993899464607239 and parameters: {'window_size': 8, 'embedding_dim': 99, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 10
+Computing PPMI matrix...
+[I 2026-03-04 19:14:08,103] Trial 10 finished with value: 0.1576882153749466 and parameters: {'window_size': 10, 'embedding_dim': 276, 'use_ppmi': True}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 10
+[I 2026-03-04 19:14:51,749] Trial 11 finished with value: 0.9996355772018433 and parameters: {'window_size': 10, 'embedding_dim': 248, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 10
+[I 2026-03-04 19:15:33,646] Trial 12 finished with value: 0.9996618628501892 and parameters: {'window_size': 10, 'embedding_dim': 291, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 6
+[I 2026-03-04 19:16:06,780] Trial 13 finished with value: 0.9996519088745117 and parameters: {'window_size': 6, 'embedding_dim': 291, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 6
+Computing PPMI matrix...
+[I 2026-03-04 19:16:36,441] Trial 14 finished with value: 0.12601661682128906 and parameters: {'window_size': 6, 'embedding_dim': 210, 'use_ppmi': True}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 10
+[I 2026-03-04 19:17:19,845] Trial 15 finished with value: 0.9996376037597656 and parameters: {'window_size': 10, 'embedding_dim': 251, 'use_ppmi': False}. Best is trial 2 with value: 0.9996797442436218.
+Building co-occurrence matrix with window size 9
+[I 2026-03-04 19:17:57,675] Trial 16 finished with value: 0.9996858835220337 and parameters: {'window_size': 9, 'embedding_dim': 299, 'use_ppmi': False}. Best is trial 16 with value: 0.9996858835220337.
+Building co-occurrence matrix with window size 7
+[I 2026-03-04 19:18:30,354] Trial 17 finished with value: 0.9995989799499512 and parameters: {'window_size': 7, 'embedding_dim': 198, 'use_ppmi': False}. Best is trial 16 with value: 0.9996858835220337.
+Building co-occurrence matrix with window size 9
+Computing PPMI matrix...
+[I 2026-03-04 19:19:09,599] Trial 18 finished with value: 0.1442399024963379 and parameters: {'window_size': 9, 'embedding_dim': 245, 'use_ppmi': True}. Best is trial 16 with value: 0.9996858835220337.
+Building co-occurrence matrix with window size 5
+[I 2026-03-04 19:19:34,707] Trial 19 finished with value: 0.99949711561203 and parameters: {'window_size': 5, 'embedding_dim': 174, 'use_ppmi': False}. Best is trial 16 with value: 0.9996858835220337.
+
+Best hyperparameters: {'window_size': 9, 'embedding_dim': 299, 'use_ppmi': False}
+Best Explained Variance Ratio: 0.9997
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5. Model Persistence and Inference
+
+All trained Multi-Layer Perceptron (MLP) models have been persisted to the `models/` directory in `.pt` format. This allows for direct loading and inference without re-training.
+
+List of Saved Models:
+- pos_model_SVD_ws1.pt (Best SVD model)
+- pos_model_SVD_ws2.pt
+- pos_model_SVD_ws3.pt
+- pos_model_Word2Vec_ws1.pt (Best Word2Vec model)
+- pos_model_Word2Vec_ws2.pt
+- pos_model_Word2Vec_ws3.pt
+- pos_model_GloVe_ws1.pt (Overall Best Model)
+- pos_model_GloVe_ws2.pt
+- pos_model_GloVe_ws3.pt
+
+Inference Instructions:
+To use a saved model for POS tagging a new sentence, use the --predict flag in pos_tagger.py:
+
+Example:
+python pos_tagger.py --predict --model GloVe_ws1 --sentence "The quick brown fox jumps over the lazy dog."
+
+The script will automatically load the required embeddings and the model state from the `models/` directory and output the predicted POS tags.
+
